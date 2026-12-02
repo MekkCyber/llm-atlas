@@ -36,6 +36,7 @@ Every positional-encoding scheme injects a signal that is a **function of positi
 | ALiBi (no depth file yet) | Bias | Static distance-proportional bias on logits, no params | No learned position params at all | Cheap, strong length extrapolation without retraining |
 | YaRN / NTK-aware RoPE (covered in [rope](rope.md)) | Rotary extension | Interpolate/scale RoPE frequencies post-hoc | Requires a short fine-tune to fully adapt | Extending a trained RoPE model's context (e.g. 4k → 128k) |
 | LongRoPE (no depth file yet) | Rotary extension | Non-uniform per-dimension frequency scaling | More complex than YaRN, slightly stronger | Aggressive context extension |
+| [RiRoPE](rirope.md) | Rotary extension (sparse) | Per-query reindex of selected tokens to consecutive positions, cap distance by budget | Query-specific rotations need fused kernels | Sparse / selective attention stacks; zero-shot length extrapolation |
 
 ## How to choose
 
