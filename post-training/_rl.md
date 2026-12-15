@@ -207,6 +207,7 @@ DPO is the modern default when your training signal is human preferences. PPO/GR
 | **[Long-CoT RL](reasoning/long-cot-rl.md)** | Rule-based verifier | GRPO or mirror descent | PPO clip or $\ell_2$ | No | Eliciting reasoning from a strong base without CoT SFT |
 | **[DPO](dpo.md)** | Pairwise preferences | Closed-form | KL via log-ratio | No | Preference optimization without rollouts |
 | **KTO / IPO / SimPO** | Unary or noisy preferences | DPO-variant (no depth file yet) | KL via log-ratio | No | Non-paired preference data or label noise |
+| **[Waveform-reward GRPO](waveform-reward-grpo.md)** | Frozen-teacher log-likelihood over student output as reward | Group-relative ($K$ rollouts, z-score) | PPO clip | No | Distilling a non-text specialist (TTS, vision) into an LLM across modality gaps |
 
 All of these are the same policy-gradient skeleton with different specializations.
 
