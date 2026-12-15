@@ -92,6 +92,7 @@ Stages 1, 2, 4, 5, 7 are mostly solved — pick a well-known recipe and move on.
 - **[Mid-training](../pre-training/mid-training.md) / Stage-2 mixtures.** A curated subset of the base corpus, reweighted and re-processed for a specific purpose. Uses data-curation primitives but is about mixture design, not cleaning.
 - **Synthetic data pipelines.** Teacher-model-generated training data (instruction-tuning, reasoning traces). Different primitives — generation + validation rather than filter + dedup.
 - **Evaluation data prep.** Building held-out eval sets. Uses some of the same techniques (dedup, language ID) but with stricter rules.
+- **[Knowledge-tree-driven curation](knowledge-tree-curation.md).** Domain-specialist curation: an explicit tree of domain concepts/tasks routes data to coverage gaps. Different axis from the general-purpose pipeline above — shape rather than clean.
 
 ## Sources
 
