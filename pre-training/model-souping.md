@@ -65,6 +65,7 @@ Kimi k1.5 (2025) uses model merging as one of four methods to compress a long-Co
 - **Optimizer state is not averaged.** You soup the model weights. The optimizer state (Adam $m$, $v$) is discarded — souping produces a finished model, not a training-resume point.
 - **Don't soup across very different recipes.** Averaging a SFT'd model with a DPO'd model can work but requires care — they've moved in different directions from the shared parent. Safer to soup multiple SFT runs or multiple DPO runs, not cross-recipe.
 - **Check each candidate is actually competitive.** A soup of one good and one broken model is worse than the good one. Greedy souping handles this automatically; uniform souping doesn't.
+- **Aggregate benchmarks don't catch per-fact loss.** Merged checkpoints can silently drop facts held by only one branch, even when the aggregate looks preserved. For merge-heavy pipelines, add a per-fact ΔNLL audit and consider distributing exposure of critical facts across branches — see [exclusive-knowledge-loss](exclusive-knowledge-loss.md) (Tian, 2026) for MergeWorld and the Allocation Law.
 
 ## Sources
 
