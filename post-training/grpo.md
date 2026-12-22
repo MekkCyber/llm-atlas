@@ -121,6 +121,7 @@ GRPO as written assigns the same $A_i$ to every token of response $o_i$. This is
 - **Don't confuse with REINFORCE with baseline.** REINFORCE is single-sample; GRPO is multi-sample with group baseline. The sampling structure is the whole point.
 - **Composite rewards compose by direct sum.** Papers that combine signals (e.g., R1's *accuracy + format + language-consistency*) sum them before computing $A_i$. The group normalization then handles the overall scale. Note this is a real alignment-vs-capability lever: R1 observed that adding the language-consistency term slightly reduces benchmark scores but produces much cleaner CoT — the tradeoff is worth naming explicitly.
 - **Hyperparameters from the original paper are unspecified at scale.** DeepSeek-R1 uses GRPO but doesn't disclose $G$, $\epsilon$, or $\beta$ for the R1 runs. For reproduction, open implementations (veRL, TRL, OpenRLHF) default to $G \in \{8, 16\}$, $\epsilon = 0.2$, $\beta \in \{0.001, 0.04\}$. Treat these as starting points, not canonical values.
+- **Deterministic samplers break the standard setup.** GRPO's advantage estimator assumes stochastic rollouts. For deterministic-sampler models (image/video flow matching), see [rankgpo](rankgpo.md) — keeps the ODE sampler and replaces the z-score advantage with a listwise cross-entropy over group preferences.
 
 ---
 
