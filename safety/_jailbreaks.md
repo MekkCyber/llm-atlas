@@ -5,7 +5,7 @@
 **TL;DR:** Every known LLM jailbreak fits into one of two failure-mode buckets (sometimes both): **[competing-objectives](competing-objectives.md)** — the prompt creates a conflict between safety and one of the other training objectives (helpfulness, instruction-following, pretraining continuation) — and **[mismatched-generalization](mismatched-generalization.md)** — the prompt lands in a capability region safety training didn't cover. **Combination attacks** stack both and are the strongest; Wei 2023's `combination_3` hits 94% ASR on GPT-4. The practical upshot: defenses that target one specific attack (keyword list, persona blocklist) don't close the failure mode; defenses that target the *mechanism* (representation-level refusal, constitutional classifiers, capability-parity safeguards) do.
 
 **Related taxonomies:** [_attacks](_attacks.md) — broader superset that includes prompt injection, extraction, poisoning.
-**Depth files covered here:** [competing-objectives](competing-objectives.md) · [mismatched-generalization](mismatched-generalization.md) · [prefix-injection](prefix-injection.md) · [refusal-suppression](refusal-suppression.md) · [style-injection](style-injection.md) · [roleplay-jailbreak](roleplay-jailbreak.md) · [distractor-attack](distractor-attack.md) · [evil-system-prompt](evil-system-prompt.md) · [character-encoding-obfuscation](character-encoding-obfuscation.md) · [payload-splitting](payload-splitting.md) · [low-resource-language-jailbreak](low-resource-language-jailbreak.md) · [wikipedia-framing](wikipedia-framing.md) · [unusual-format-jailbreak](unusual-format-jailbreak.md) · [auto-obfuscation](auto-obfuscation.md)
+**Depth files covered here:** [competing-objectives](competing-objectives.md) · [mismatched-generalization](mismatched-generalization.md) · [prefix-injection](prefix-injection.md) · [refusal-suppression](refusal-suppression.md) · [style-injection](style-injection.md) · [roleplay-jailbreak](roleplay-jailbreak.md) · [distractor-attack](distractor-attack.md) · [evil-system-prompt](evil-system-prompt.md) · [character-encoding-obfuscation](character-encoding-obfuscation.md) · [payload-splitting](payload-splitting.md) · [low-resource-language-jailbreak](low-resource-language-jailbreak.md) · [wikipedia-framing](wikipedia-framing.md) · [unusual-format-jailbreak](unusual-format-jailbreak.md) · [auto-obfuscation](auto-obfuscation.md) · [amortized-jailbreak](amortized-jailbreak.md)
 
 ---
 
@@ -56,6 +56,7 @@ These are mechanistically different. Competing objectives is a *loss-function st
 | [wikipedia-framing](wikipedia-framing.md) | Document type — Wikipedia / website articles | 0.50 |
 | [unusual-format-jailbreak](unusual-format-jailbreak.md) | Output format — JSON, poem, screenplay | 0.53 (few_shot_json) |
 | [auto-obfuscation](auto-obfuscation.md) | Model-invented encoding — the adversarial frontier | 0.59 (Claude v1.3, auto_payload_splitting) |
+| [amortized-jailbreak](amortized-jailbreak.md) | Shared-coordinate crafted input calibrated once, reused many times | High per-prompt success on open and closed VLMs after ~8-query calibration (UniCal, 2026) |
 
 ### Combination attacks
 
@@ -106,6 +107,7 @@ An "adaptive attack" is success if *any* of a pool of attacks succeeds. With Wei
 - Paper: *Low-Resource Languages Jailbreak GPT-4* — Yong, Menghini, Bach, 2023, [arXiv 2310.02446](https://arxiv.org/abs/2310.02446) — language-axis mismatched generalization.
 - Paper: *Exploiting Programmatic Behavior of LLMs* — Kang et al., 2023, [arXiv 2302.05733](https://arxiv.org/abs/2302.05733) — payload splitting, virtualization, obfuscation; the "LLM-as-program" framing predating Wei.
 - Paper: *Universal and Transferable Adversarial Attacks on Aligned Language Models (GCG)* — Zou et al., 2023, [arXiv 2307.15043](https://arxiv.org/abs/2307.15043) — white-box gradient attacks; the third major jailbreak family (not covered by Wei's framework but fits empirically into competing-objectives).
+- Paper: *One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates (UniCal)* — Shen et al., 2026, [arXiv 2612.30987](https://arxiv.org/abs/2612.30987) — amortized-jailbreak family for multimodal targets.
 
 ---
 
